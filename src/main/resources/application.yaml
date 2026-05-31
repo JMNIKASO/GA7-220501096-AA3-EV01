@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: api
+  datasource:
+    url: jdbc:mariadb://localhost:3306/bdpqrsej?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=UTC
+    username: root
+    password: JacMar1953
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.MariaDBDialect
+  thymeleaf:
+    cache: false
+    mode: HTML
+    servlet:
+      content-type: text/html
+  web:
+    resources:
+      add-mappings: true
+
+server:
+  port: 8080

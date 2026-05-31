@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Usuarios</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+<h1>Listado de Usuarios</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Identificación</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>Fecha Nacimiento</th>
+        <th>Sexo</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.usuConsecutivo}"></td>
+        <td th:text="${u.identificacion}"></td>
+        <td th:text="${u.primerApellido} + (u.segundoApellido != null ? ' ' + u.segundoApellido : '')"></td>
+        <td th:text="${u.primerNombre} + (u.segundoNombre != null ? ' ' + u.segundoNombre : '')"></td>
+        <td th:text="${u.fechaNacimiento}"></td>
+        <td th:text="${u.sexo}"></td>
+        <td th:text="${u.activo}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p>Página estática que muestra los usuarios existentes. Para agregar/eliminar/editar use la API REST en <code>/api/usuarios</code>.</p>
+</body>
+</html>

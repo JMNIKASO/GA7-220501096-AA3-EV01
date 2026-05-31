@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "PQRS Usuarios - Collection con Tests",
+    "_postman_id": "pqrs-usuarios-collection-001",
+    "description": "Colección con 10 peticiones CRUD y tests automatizados para validar respuestas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Listar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response es un array', function() {",
+              "  pm.expect(pm.response.json()).to.be.an('array');",
+              "});",
+              "pm.test('Respuesta es JSON válido', function() {",
+              "  pm.response.to.be.json;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Crear usuario - Juan Perez",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tpd\": 0,\n  \"identificacion\": \"10000001\",\n  \"primerApellido\": \"Perez\",\n  \"segundoApellido\": \"Gomez\",\n  \"primerNombre\": \"Juan\",\n  \"segundoNombre\": \"Carlos\",\n  \"fechaNacimiento\": \"1980-05-01\",\n  \"sexo\": \"M\",\n  \"activo\": \"S\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 CREATED', function() {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Respuesta contiene ID generado', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.usuConsecutivo).to.be.a('number');",
+              "  pm.environment.set('usuario_id_1', jsonData.usuConsecutivo);",
+              "});",
+              "pm.test('Identificación es correcta', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.identificacion).to.equal('10000001');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Crear usuario - Maria Gomez",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tpd\": 0,\n  \"identificacion\": \"10000002\",\n  \"primerApellido\": \"Gomez\",\n  \"segundoApellido\": \"Lopez\",\n  \"primerNombre\": \"Maria\",\n  \"segundoNombre\": \"Fernanda\",\n  \"fechaNacimiento\": \"1990-08-15\",\n  \"sexo\": \"F\",\n  \"activo\": \"S\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 CREATED', function() {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Respuesta contiene ID generado', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.usuConsecutivo).to.be.a('number');",
+              "  pm.environment.set('usuario_id_2', jsonData.usuConsecutivo);",
+              "});",
+              "pm.test('Identificación de Maria es correcta', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.identificacion).to.equal('10000002');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Obtener usuario por ID (ej: 1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/{{usuario_id_1}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Datos de usuario coinciden', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.primerApellido).to.equal('Perez');",
+              "  pm.expect(jsonData.primerNombre).to.equal('Juan');",
+              "  pm.expect(jsonData.sexo).to.equal('M');",
+              "});",
+              "pm.test('Usuario está activo', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.activo).to.equal('S');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Actualizar usuario (1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/{{usuario_id_1}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tpd\": 0,\n  \"identificacion\": \"10000001\",\n  \"primerApellido\": \"Perez\",\n  \"segundoApellido\": \"Gomez\",\n  \"primerNombre\": \"Juan\",\n  \"segundoNombre\": \"Alberto\",\n  \"fechaNacimiento\": \"1980-05-01\",\n  \"sexo\": \"M\",\n  \"activo\": \"S\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Segundo nombre actualizado correctamente', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.segundoNombre).to.equal('Alberto');",
+              "});",
+              "pm.test('Los demás campos permanecen intactos', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.primerApellido).to.equal('Perez');",
+              "  pm.expect(jsonData.primerNombre).to.equal('Juan');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Eliminar usuario (1)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/{{usuario_id_1}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 204 No Content', function() {",
+              "  pm.response.to.have.status(204);",
+              "});",
+              "pm.test('No hay cuerpo en la respuesta', function() {",
+              "  pm.expect(pm.response.text()).to.equal('');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Crear usuario duplicado (error esperado)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tpd\": 0,\n  \"identificacion\": \"10000002\",\n  \"primerApellido\": \"Dup\",\n  \"segundoApellido\": \"User\",\n  \"primerNombre\": \"Dup\",\n  \"segundoNombre\": \"User\",\n  \"fechaNacimiento\": \"2000-01-01\",\n  \"sexo\": \"M\",\n  \"activo\": \"S\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 o 409 por duplicado', function() {",
+              "  pm.expect([400, 409]).to.include(pm.response.code);",
+              "});",
+              "pm.test('Respuesta es JSON válido', function() {",
+              "  pm.response.to.be.json;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 - Listar usuarios (validación después de cambios)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Respuesta es un array', function() {",
+              "  pm.expect(pm.response.json()).to.be.an('array');",
+              "});",
+              "pm.test('Al menos hay un usuario (Maria)', function() {",
+              "  var usuarios = pm.response.json();",
+              "  pm.expect(usuarios.length).to.be.greaterThan(0);",
+              "});",
+              "pm.test('Maria Gomez existe en la lista', function() {",
+              "  var usuarios = pm.response.json();",
+              "  var maria = usuarios.find(u => u.identificacion === '10000002');",
+              "  pm.expect(maria).to.be.an('object');",
+              "  pm.expect(maria.primerNombre).to.equal('Maria');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 - Actualizar usuario inexistente (404 esperado)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/9999"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tpd\": 0,\n  \"identificacion\": \"99999999\",\n  \"primerApellido\": \"No\",\n  \"segundoApellido\": \"Existe\",\n  \"primerNombre\": \"No\",\n  \"segundoNombre\": \"One\",\n  \"fechaNacimiento\": \"1970-01-01\",\n  \"sexo\": \"M\",\n  \"activo\": \"N\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function() {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Respuesta sin contenido', function() {",
+              "  pm.expect(pm.response.text()).to.equal('');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Eliminar usuario inexistente (404 esperado)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/9999"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function() {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Respuesta sin contenido', function() {",
+              "  pm.expect(pm.response.text()).to.equal('');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{baseUrl}}",
+      "type": "string"
+    },
+    {
+      "key": "usuario_id_1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "usuario_id_2",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
